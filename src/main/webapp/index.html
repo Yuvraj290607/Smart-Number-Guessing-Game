@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Number Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SPACE BACKGROUND -->
+    <div class="space-background">
+
+        <div class="shooting-stars"></div>
+
+        <div class="planet saturn">
+            <div class="saturn-ring"></div>
+        </div>
+
+        <div class="planet blue-planet"></div>
+
+        <div class="planet purple-planet"></div>
+
+    </div>
+
+    <!-- GAME CONTAINER -->
+    <div class="game-container">
+
+        <h1>🎮 Number Guessing Game</h1>
+        <p class="subtitle">Guess the Secret Number!</p>
+
+        <h3>Select Difficulty</h3>
+
+        <div class="difficulty">
+            <button onclick="selectDifficulty(1)">Easy</button>
+            <button onclick="selectDifficulty(2)">Medium</button>
+            <button onclick="selectDifficulty(3)">Hard</button>
+        </div>
+
+        <div class="game-area">
+
+            <h2>Make Your Guess</h2>
+
+            <p id="range">Select difficulty to start</p>
+
+            <input type="number"
+                   id="userGuess"
+                   placeholder="Enter your number"
+                   disabled>
+
+            <button id="submitBtn" onclick="checkGuess()" disabled>
+                Submit Guess
+            </button>
+
+            <p id="message">Welcome! Start Playing.</p>
+
+            <div class="stats">
+                <p>Attempts Left:
+                    <span id="attempts">0</span>
+                </p>
+
+                <p>Attempts Used:
+                    <span id="usedAttempts">0</span>
+                </p>
+            </div>
+
+            <button id="restartBtn" onclick="restartGame()">
+                Play Again
+            </button>
+
+        </div>
+
+        <!-- SCOREBOARD -->
+        <div class="scoreboard">
+
+            <h3>🏆 Game Statistics</h3>
+
+            <p>Total Score:
+                <span id="score">0</span>
+            </p>
+
+            <p>Total Wins:
+                <span id="wins">0</span>
+            </p>
+
+            <p>Total Losses:
+                <span id="losses">0</span>
+            </p>
+
+        </div>
+
+        <!-- GAME HISTORY -->
+        <div class="history">
+
+            <h3>📜 Game History</h3>
+
+            <ul id="gameHistory">
+                <li>No games played yet.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

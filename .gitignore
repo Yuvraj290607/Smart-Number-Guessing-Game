@@ -1,0 +1,12 @@
+# Compiled Java files
+build/
+bin/
+*.class
+
+# Temporary files
+*.log
+.DS_Store
+
+# IDE workspace files
+.metadata/
+Servers/
