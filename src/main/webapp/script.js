@@ -6,29 +6,24 @@ let gameStarted = false;
 let gameOver = false;
 let gameCount = 0;
 
-// SERVLET URL
-const servletURL = "/SmartNumberGuessingGame/GameServlet";
+// RAILWAY SERVLET URL
+const servletURL = "/GameServlet";
 
 // HTML ELEMENTS
 const rangeText = document.getElementById("range");
 const userGuess = document.getElementById("userGuess");
 const submitBtn = document.getElementById("submitBtn");
 const message = document.getElementById("message");
-
 const attemptsDisplay = document.getElementById("attempts");
 const usedAttemptsDisplay = document.getElementById("usedAttempts");
-
 const scoreDisplay = document.getElementById("score");
 const winsDisplay = document.getElementById("wins");
 const lossesDisplay = document.getElementById("losses");
-
 const gameHistory = document.getElementById("gameHistory");
 
 // SEND REQUEST TO SERVLET
 async function sendRequest(data) {
-
     try {
-
         const response = await fetch(servletURL, {
             method: "POST",
             headers: {
@@ -37,7 +32,18 @@ async function sendRequest(data) {
             body: new URLSearchParams(data)
         });
 
-        const result = await response.json();
+        const responseText = await response.text();
+
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch (error) {
+            console.error("Invalid server response:", responseText);
+            throw new Error(
+                "Server returned HTML instead of JSON. Check Servlet URL and server logs."
+            );
+        }
 
         if (!response.ok) {
             throw new Error(result.message || "Server error");
@@ -46,17 +52,14 @@ async function sendRequest(data) {
         return result;
 
     } catch (error) {
-
         message.textContent = error.message;
         console.error("Servlet Error:", error);
-
         return null;
     }
 }
 
 // SELECT DIFFICULTY
 async function selectDifficulty(level) {
-
     message.textContent = "Starting Game...";
 
     const result = await sendRequest({
@@ -82,13 +85,11 @@ async function selectDifficulty(level) {
         "Guess a number between 1 and " + maxNumber;
 
     updateGame(result);
-
     userGuess.focus();
 }
 
 // CHECK GUESS
 async function checkGuess() {
-
     if (!gameStarted || gameOver) {
         message.textContent = "Please select difficulty first!";
         return;
@@ -121,7 +122,6 @@ async function checkGuess() {
     }
 
     updateGame(result);
-
     userGuess.value = "";
 
     if (!result.gameOver) {
@@ -129,14 +129,12 @@ async function checkGuess() {
     }
 }
 
-// UPDATE GAME FROM SERVLET RESPONSE
+// UPDATE GAME
 function updateGame(data) {
-
     message.textContent = data.message;
 
     attemptsDisplay.textContent = data.attempts;
     usedAttemptsDisplay.textContent = data.usedAttempts;
-
     scoreDisplay.textContent = data.score;
     winsDisplay.textContent = data.wins;
     lossesDisplay.textContent = data.losses;
@@ -145,7 +143,6 @@ function updateGame(data) {
     gameOver = data.gameOver;
 
     if (data.gameOver) {
-
         userGuess.disabled = true;
         submitBtn.disabled = true;
 
@@ -157,8 +154,8 @@ function updateGame(data) {
         }
 
         gameCount++;
-    } else {
 
+    } else {
         userGuess.disabled = false;
         submitBtn.disabled = false;
     }
@@ -168,31 +165,24 @@ function updateGame(data) {
 
 // UPDATE GAME HISTORY
 function updateHistory(history) {
-
     gameHistory.innerHTML = "";
 
     if (!history || history.length === 0) {
-
         const li = document.createElement("li");
         li.textContent = "No games played yet";
         gameHistory.appendChild(li);
-
         return;
     }
 
     history.forEach(function(item) {
-
         const li = document.createElement("li");
         li.textContent = item;
-
         gameHistory.appendChild(li);
-
     });
 }
 
 // RESTART GAME
 function restartGame() {
-
     if (maxNumber === 0) {
         message.textContent = "Please select difficulty first!";
         return;
@@ -207,18 +197,15 @@ function restartGame() {
 
 // ENTER KEY
 userGuess.addEventListener("keydown", function(event) {
-
     if (event.key === "Enter") {
         checkGuess();
     }
-
 });
 
 // SHOOTING STARS
 const starContainer = document.querySelector(".shooting-stars");
 
 function createShootingStar() {
-
     if (!starContainer) return;
 
     const star = document.createElement("div");
@@ -252,6 +239,6 @@ winsDisplay.textContent = 0;
 lossesDisplay.textContent = 0;
 
 console.log("Smart Number Guessing Game Loaded!");
-console.log("Java Servlet Backend Connected!");
+console.log("Railway Java Servlet Backend Connected!");
 console.log("Galaxy Shooting Stars Activated!");
 console.log("Moving Planets Activated!");

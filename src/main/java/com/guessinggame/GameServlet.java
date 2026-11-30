@@ -24,6 +24,7 @@ public class GameServlet extends HttpServlet {
 
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
+        response.setHeader("Cache-Control", "no-store");
 
         HttpSession session = request.getSession();
 
@@ -47,7 +48,8 @@ public class GameServlet extends HttpServlet {
 
         } else {
 
-            sendError(response, "Invalid action");
+            sendError(response, "Invalid action",
+                    HttpServletResponse.SC_BAD_REQUEST);
         }
     }
 
@@ -63,7 +65,8 @@ public class GameServlet extends HttpServlet {
             difficulty = Integer.parseInt(
                     request.getParameter("difficulty"));
         } catch (Exception e) {
-            sendError(response, "Invalid difficulty");
+            sendError(response, "Invalid difficulty",
+                    HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
@@ -83,7 +86,8 @@ public class GameServlet extends HttpServlet {
             attempts = 5;
 
         } else {
-            sendError(response, "Invalid difficulty");
+            sendError(response, "Invalid difficulty",
+                    HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
@@ -112,7 +116,8 @@ public class GameServlet extends HttpServlet {
 
         if (started == null || !started) {
             sendError(response,
-                    "Please start a new game first.");
+                    "Please start a new game first.",
+                    HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
@@ -123,7 +128,8 @@ public class GameServlet extends HttpServlet {
                     request.getParameter("guess"));
         } catch (Exception e) {
             sendError(response,
-                    "Please enter a valid number.");
+                    "Please enter a valid number.",
+                    HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
@@ -141,7 +147,8 @@ public class GameServlet extends HttpServlet {
 
         if (guess < 1 || guess > maxNumber) {
             sendError(response,
-                    "Enter a number between 1 and " + maxNumber);
+                    "Enter a number between 1 and " + maxNumber,
+                    HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
 
@@ -201,8 +208,8 @@ public class GameServlet extends HttpServlet {
             session.setAttribute("wins", wins);
             session.setAttribute("losses", losses);
 
-            history.add(0, result
-                    + " | Attempts Used: " + usedAttempts);
+            history.add(0, result +
+                    " | Attempts Used: " + usedAttempts);
 
             if (history.size() > 10) {
                 history.remove(history.size() - 1);
@@ -211,7 +218,6 @@ public class GameServlet extends HttpServlet {
             session.setAttribute("gameHistory", history);
         }
 
-        // IMPORTANT FIX: GAME STARTED STATUS
         sendStats(response, session, message,
                 won, gameOver,
                 gameOver && !won ? secretNumber : 0,
@@ -276,9 +282,11 @@ public class GameServlet extends HttpServlet {
     // ERROR RESPONSE
 
     private void sendError(HttpServletResponse response,
-            String message) throws IOException {
+            String message, int status) throws IOException {
 
-        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+        response.setStatus(status);
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
 
         response.getWriter().print(
                 "{\"message\":\"" + escape(message) + "\"}");
@@ -291,6 +299,7 @@ public class GameServlet extends HttpServlet {
         return value.replace("\\", "\\\\")
                 .replace("\"", "\\\"")
                 .replace("\n", "\\n")
-                .replace("\r", "\\r");
+                .replace("\r", "\\r")
+                .replace("\t", "\\t");
     }
 }
