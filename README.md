@@ -36,7 +36,7 @@ A web-based number guessing game developed using HTML, CSS, JavaScript, and Java
 2. Import the project into Eclipse as an existing project.
 3. Configure Apache Tomcat 11.
 4. Run the project on the server.
-5. Open `http://localhost:8081/SmartNumberGuessingGame/` in your browser.
+5. Open 'https://smart-number-guessing-game-production.up.railway.app/' in your browser.
 
 ## 👨‍💻 Developer
 
