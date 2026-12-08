@@ -1,5 +1,11 @@
 # 🎮 Smart Number Guessing Game
 
+## 🎮 Live Demo
+
+Play the game here:
+
+[Click Here to Play](https://smart-number-guessing-game-production.up.railway.app/)
+
 A web-based number guessing game developed using HTML, CSS, JavaScript, and Java Servlet.
 
 ## 🚀 Features
